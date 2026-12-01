@@ -4,11 +4,13 @@ import com.budgeting.domain.Category;
 import com.budgeting.domain.Transaction;
 import com.budgeting.domain.TransactionRepository;
 import com.budgeting.infrastructure.persistence.entity.TransactionEntity;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+@Repository
 public class JpaTransactionRepository implements TransactionRepository {
-    //o estou usando o meu repositorio do dominio como contrato mas estou usando a implementacao externa do crudrepository feito pelo spring para a minha entidade no banco, portanto o contrato eh do dominio, mas a imokementacao eh externa e depende do spring
+    //o estou usando o meu repositorio do dominio como contrato mas estou usando a implementacao externa do crudrepository feito pelo spring para a minha entidade no banco, portanto o contrato eh do dominio, mas a imoplementacao eh externa e depende do spring
     private final TransactionEntityRepository transactionEntityRepository;
 
     public JpaTransactionRepository(TransactionEntityRepository transactionEntityRepository) {
@@ -24,6 +26,9 @@ public class JpaTransactionRepository implements TransactionRepository {
 
     @Override
     public List<Transaction> findAllByCategory(Category category) {
-        return List.of();
+         return transactionEntityRepository.findAllByCategory(category)
+                 .stream()
+                 .map(TransactionEntity::toDomain)
+                 .toList();
     }
 }

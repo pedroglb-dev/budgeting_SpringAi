@@ -4,9 +4,13 @@ import com.budgeting.application.inputDTO.PersistTransactionInputDTO;
 import com.budgeting.application.outputDTO.TransactionOutputDTO;
 import com.budgeting.domain.Transaction;
 import com.budgeting.domain.TransactionRepository;
+import org.springframework.stereotype.Service;
 
+@Service
 public class PersistTransactionUseCase { // deve ter o principio da responsabilidade unica
+    //O proprio SpringBoot sabe como injetar e instanciar atraves da interface por conta da anotation no repositorio, sabendo que quem deve ser instanciado eh o repo do JPA
     private final TransactionRepository transactionRepository;
+
     public PersistTransactionUseCase(TransactionRepository transactionRepository) {
         this.transactionRepository = transactionRepository;
     }

@@ -4,6 +4,8 @@ import com.budgeting.domain.Category;
 import com.budgeting.domain.Transaction;
 import com.budgeting.domain.TransactionId;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -20,6 +22,8 @@ public class TransactionEntity {
     private UUID id;
     private String description;
     private long amount;
+
+    @Enumerated(EnumType.STRING)
     private Category category;
 
     //Esse metodo aqui eh chamado de Mapper pois ele mapeia uma entidade para outra, nesse caso de transaction pra transaction entity que vai ser a entidade inserida no banco atraves do jpa
