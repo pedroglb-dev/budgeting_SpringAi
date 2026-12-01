@@ -3,6 +3,7 @@ package com.budgeting.infrastructure.persistence.repository;
 import com.budgeting.domain.Category;
 import com.budgeting.domain.Transaction;
 import com.budgeting.domain.TransactionRepository;
+import com.budgeting.infrastructure.persistence.entity.TransactionEntity;
 
 import java.util.List;
 
@@ -16,7 +17,9 @@ public class JpaTransactionRepository implements TransactionRepository {
 
     @Override
     public Transaction save(Transaction transaction) {
-        return null;
+        var entity =TransactionEntity.from(transaction);
+        transactionEntityRepository.save(entity);
+        return entity.toDomain();
     }
 
     @Override
